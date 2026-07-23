@@ -1,0 +1,16 @@
+{
+  "CachePolicyConfig": {
+    "Name": "github-readme-stats-cache",
+    "Comment": "Cache readme stats SVGs, forward all query strings",
+    "DefaultTTL": 1800,
+    "MaxTTL": 86400,
+    "MinTTL": 60,
+    "ParametersInCacheKeyAndForwardedToOrigin": {
+      "EnableAcceptEncodingGzip": true,
+      "EnableAcceptEncodingBrotli": true,
+      "HeadersConfig": { "HeaderBehavior": "none" },
+      "CookiesConfig": { "CookieBehavior": "none" },
+      "QueryStringsConfig": { "QueryStringBehavior": "all" }
+    }
+  }
+}

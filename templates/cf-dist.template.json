@@ -1,0 +1,36 @@
+{
+  "DistributionConfig": {
+    "CallerReference": "__CALLER_REFERENCE__",
+    "Comment": "CDN cache in front of self-hosted github-readme-stats Lambda",
+    "Enabled": true,
+    "Origins": {
+      "Quantity": 1,
+      "Items": [
+        {
+          "Id": "lambda-origin",
+          "DomainName": "__LAMBDA_FUNCTION_URL_HOST__",
+          "CustomOriginConfig": {
+            "HTTPPort": 80,
+            "HTTPSPort": 443,
+            "OriginProtocolPolicy": "https-only",
+            "OriginSslProtocols": { "Quantity": 1, "Items": ["TLSv1.2"] },
+            "OriginReadTimeout": 30,
+            "OriginKeepaliveTimeout": 5
+          }
+        }
+      ]
+    },
+    "DefaultCacheBehavior": {
+      "TargetOriginId": "lambda-origin",
+      "ViewerProtocolPolicy": "redirect-to-https",
+      "AllowedMethods": {
+        "Quantity": 2,
+        "Items": ["GET", "HEAD"],
+        "CachedMethods": { "Quantity": 2, "Items": ["GET", "HEAD"] }
+      },
+      "CachePolicyId": "__CACHE_POLICY_ID__",
+      "Compress": true
+    },
+    "PriceClass": "PriceClass_100"
+  }
+}
